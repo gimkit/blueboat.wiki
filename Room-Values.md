@@ -5,7 +5,7 @@ Current state in the room.
 The rooms unique ID generated when created
 
 ## clients
-List of clients connected and in the room
+List of clients connected and in the room. Read more on the client object [here.](https://github.com/gimkit/blueboat/wiki/Client-API)
 
 ## options
 Custom options registered in `server.register()`
