@@ -11,9 +11,9 @@ class GameRoom extends Room {
 }
 ```
 
-# Methods 
+##  Abstract Methods 
 
-## onCreate
+### onCreate
 
 Called when a room is created and the first client is joined. The join options from the game owner (first client) are passed in. This is the place to set your initial state.
 
@@ -24,7 +24,7 @@ public onCreate(options) {
 }
 ```
 
-## canClientJoin
+### canClientJoin
 Called when a client attempts to join a room. If returned true, the client will be allowed to join. If false, the client will not be allowed to join
 
 **Example (only allow 15 total players)**
@@ -36,7 +36,7 @@ public canClientJoin(client: SimpleClient, options?: any) {
 
 By default, all clients that request to join will be allowed.
 
-## onJoin
+### onJoin
 Called when a client joins a room. Useful for adding a new player entity to the state, or broadcasting a message to alert others that someone has joined.
 
 **Example**
@@ -46,7 +46,7 @@ public onJoin(client: Client, options?: any) {
 }
 ```
 
-## onMessage
+### onMessage
 Called when a client sends a message to the server. Used to match client actions with updated state
 
 **Example**
@@ -56,7 +56,7 @@ public onMessage(client: Client, message: any) {
 }
 ```
 
-## onLeave
+### onLeave
 Called when a client leaves the room, either from disconnecting or forcefully being removed
 
 **Example**
@@ -68,7 +68,7 @@ public onLeave(client: Client, intentional: boolean) {
 
 `intentional` is true if the client was removed via the `client.remove()` method
 
-## onDispose
+### onDispose
 Called when the game server closes, or the game owner leaves. Can return a promise to run async operations.
 
 **Example**
@@ -80,10 +80,43 @@ public onDispose() {
 }
 ```
 
-## Room.setState
+### beforePatch & afterPatch
+Called before and after a state patch is sent. Provides the previous state in as an argument.
+
+## Public methods
+
+## setState
 Used to set the initial state. Future state updates should be made by mutating the `this.state` object directly.
 
 **Example**
 ```typescript
 this.setState({players: {}, gameStartTime: Date.now() })
+```
+
+## setPatchRate
+Used to set the amount of time in miliseconds between state patches, by default, 500ms is the patch rate
+
+**Example**
+```typescript
+public onCreate() {
+  this.setPatchRate(200) // send new state patches every 200ms
+}
+```
+
+## broadcast
+Send all clients in the room a message
+
+**Example**
+```typescript
+public onLeave(client: Client) {
+  this.broadcast({ message: `${client.id} left!` })
+}
+```
+
+## dispose
+Async. Forces all clients to be removed from the room and disposes the room
+
+**Example**
+```typescript
+await this.dispose()
 ```
