@@ -103,6 +103,14 @@ public onCreate() {
 }
 ```
 
+### setMetadata
+Called to set the new metadata which is available by the client when viewing all rooms
+
+**Example**
+```typescript
+this.setMetadata({full: true})
+```
+
 ## broadcast
 Send all clients in the room a message
 
