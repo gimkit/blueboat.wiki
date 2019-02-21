@@ -79,3 +79,11 @@ public onDispose() {
  } catch (e) { return }
 }
 ```
+
+## Room.setState
+Used to set the initial state. Future state updates should be made by mutating the `this.state` object directly.
+
+**Example**
+```typescript
+this.setState({players: {}, gameStartTime: Date.now() })
+```
