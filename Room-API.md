@@ -66,7 +66,7 @@ public onLeave(client: Client, intentional: boolean) {
 }
 ```
 
-`intentional` is true if the client was removed via the `client.remove()` method
+`intentional` is true if the client was removed via the `client.removeFromRoom()` method
 
 ### onDispose
 Called when the game server closes, or the game owner leaves. Can return a promise to run async operations.
