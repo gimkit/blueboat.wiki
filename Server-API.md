@@ -7,15 +7,19 @@ To create a Blueboat server, you must provide
 **Example**
 ```typescript
 import Express from 'express'
-import { Server } from 'blueboat'
+import { Server, MemoryStorage, EventEmitterPubSub } from 'blueboat'
 
 const expressApp = Express()
 const server = new Server({
   app: expressApp,
-  redisOptions: {
+  storage: MemoryStorage(),
+  pubsub: EventEmiiterPubSub(),
+  redis: {
     host: 'localhost',
-    port: 6379
-  }
+    port: 6379,
+    password: ''
+  },
+  admins: { admin: 'password' }
 })
 ```
 
