@@ -24,7 +24,12 @@ const server = new Server({
 | key      | type | required |
 | ----------- | ----------- | -------- |
 | app   | Express.App       | true |
-| redisOptions | RedisOptions | true |
+| storage | Storage | true |
+| pubsub | PubSub | true |
+| redis | RedisOptions | true |
+| admins | Object | true |
+| adapters | SocketIO.Adapter[] | false |
+| customRoomIdGenerator | (roomName: string, options?: any) => string | false |
 
 You can run a Blueboat game server alongside serving an API or webpages by routing other requests via Express.
 
