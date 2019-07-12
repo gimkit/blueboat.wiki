@@ -21,6 +21,21 @@ Blueboat was created by and for [Gimkit](https://www.gimkit.com), and because of
 * Game or Physics Engine
 * External Database (for saving player stats)
 
+### Install
+```bash
+
+yarn add blueboat
+```
+
+or
+
+```
+npm install blueboat --save
+```
+
+Blueboat comes with Typescript definitions already so need to install those!
+
+
 ### Documentation
 * [Documentation Home (Server)](https://github.com/gimkit/blueboat/wiki)
   * [Server API](https://github.com/gimkit/blueboat/wiki/Server-API)
@@ -28,6 +43,10 @@ Blueboat was created by and for [Gimkit](https://www.gimkit.com), and because of
   * [Client](https://github.com/gimkit/blueboat/wiki/Client)
   * [PubSub API](https://github.com/gimkit/blueboat/wiki/Pubsub-API)
   * [Storage API](https://github.com/gimkit/blueboat/wiki/Storage-API)
+* [Documentation Home (Client)](https://github.com/gimkit/blueboat-client/wiki)
+  * [Client API](https://github.com/gimkit/blueboat-client/wiki/Client-API)
+  * [Room API](https://github.com/gimkit/blueboat-client/wiki/Room-API)
+
 
 
 ### Inspirations
