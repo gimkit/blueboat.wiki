@@ -35,3 +35,21 @@ const start = () => {
 EventEmitterClusterPubsub.ProcessStarter(start, 3) // second argument is the number of workers
 
 ```
+
+## RedisStorage
+This is the storage option if you need to share a list of rooms between multiple machines. It requires you pass in a Redis config.
+
+**Example**
+```typescript
+import { Server, RedisStorage } from 'blueboat'
+
+const redisOptions {
+  host: 'localhost',
+  port: 6379,
+}
+
+const server = new Server({
+  ...otherOptions,
+  storage: RedisStorage(redisOptions),
+})
+```
