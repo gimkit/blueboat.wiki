@@ -50,10 +50,10 @@ Within Blueboat, you can register multiple types of Rooms for clients to create 
 
 **Example**
 ```typescript
-server.register("Trivia", TriviaRoom)
+server.registerRoom("Trivia", TriviaRoom)
 
 // With custom options
-server.register("Trivia-Bonus-Points", TriviaRoom, {bonusMultiplier: 2})
+server.registerRoom("Trivia-Bonus-Points", TriviaRoom, {bonusMultiplier: 2})
 ```
 
 ## Start Server
