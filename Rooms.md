@@ -1,4 +1,4 @@
-## Defining New Room
+### Defining New Room
 To define a new Room, import Room from Blueboat and extend it
 
 **Example**
@@ -15,17 +15,18 @@ class GameRoom extends Room {
 
 ### onCreate
 
-Called when a room is created and the first client is joined. The join options from the game owner (first client) are passed in. This is the place to set your initial state.
+Called when a room is created and the first client is joined
 
 ```typescript
-public onCreate(options) {
-  console.log('Room created!')
-  this.setState({ players: {} })
+public onCreate() {
+  console.log("We're up & running!")
 }
 ```
 
+---
+
 ### canClientJoin
-Called when a client attempts to join a room. If returned true, the client will be allowed to join. If false, the client will not be allowed to join
+Called when a client attempts to join a room. If returned true, the client will be allowed to join. If false, the client will not be allowed to join. Options is the object provided by the client trying to join.
 
 **Example (only allow 15 total players)**
 ```typescript
@@ -35,6 +36,8 @@ public canClientJoin(client: SimpleClient, options?: any) {
 ```
 
 By default, all clients that request to join will be allowed.
+
+---
 
 ### onJoin
 Called when a client joins a room. Useful for adding a new player entity to the state, or broadcasting a message to alert others that someone has joined.
@@ -46,15 +49,21 @@ public onJoin(client: Client, options?: any) {
 }
 ```
 
+---
+
 ### onMessage
 Called when a client sends a message to the server. Used to match client actions with updated state
 
 **Example**
 ```typescript
-public onMessage(client: Client, message: any) {
- this.state.messages.push({ text: message, sender: client.id })
+public onMessage(client: Client, action: string, data?: any) {
+  if (action === "ADD_MESSAGE") {
+    this.state.messages.push({ text: data, sender: client.id })
+  }
 }
 ```
+
+---
 
 ### onLeave
 Called when a client leaves the room, either from disconnecting or forcefully being removed
@@ -68,24 +77,36 @@ public onLeave(client: Client, intentional: boolean) {
 
 `intentional` is true if the client was removed via the `client.removeFromRoom()` method
 
-### onDispose
-Called when the game server closes, or the game owner leaves. Can return a promise to run async operations.
+---
+
+### beforeDispose
+Called before the game server closes, or the room is disposed of. Can return a promise to run async operations.
 
 **Example**
 ```typescript
 public onDispose() {
+  this.broadcast("GAME_DISPOSING")
+}
+```
+
+---
+
+
+### onDispose
+Called after the game server closes, or the room is disposed of. Can return a promise to run async operations.
+
+**Example**
+```typescript
+public async onDispose() {
  try {
    await db.completedGames.add({ id: this.roomId })
  } catch (e) { return }
 }
 ```
 
-### beforePatch & afterPatch
-Called before and after a state patch is sent. Provides the previous state in as an argument.
-
 ## Public methods
 
-## setState
+### setState
 Used to set the initial state. Future state updates should be made by mutating the `this.state` object directly.
 
 **Example**
@@ -93,35 +114,21 @@ Used to set the initial state. Future state updates should be made by mutating t
 this.setState({players: {}, gameStartTime: Date.now() })
 ```
 
-## setPatchRate
-Used to set the amount of time in miliseconds between state patches, by default, 500ms is the patch rate
+---
 
-**Example**
-```typescript
-public onCreate() {
-  this.setPatchRate(200) // send new state patches every 200ms
-}
-```
-
-### setMetadata
-Called to set the new metadata which is available by the client when viewing all rooms
-
-**Example**
-```typescript
-this.setMetadata({full: true})
-```
-
-## broadcast
+### broadcast
 Send all clients in the room a message
 
 **Example**
 ```typescript
 public onLeave(client: Client) {
-  this.broadcast({ message: `${client.id} left!` })
+  this.broadcast("CHAT", { message: `${client.id} left!` })
 }
 ```
 
-## dispose
+---
+
+### dispose
 Async. Forces all clients to be removed from the room and disposes the room
 
 **Example**
