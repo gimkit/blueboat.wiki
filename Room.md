@@ -135,3 +135,47 @@ Async. Forces all clients to be removed from the room and disposes the room
 ```typescript
 await this.dispose()
 ```
+
+## Room Values
+
+### state
+Current state in the room.
+
+---
+
+### roomId
+The rooms unique ID generated when created
+
+---
+
+### clients
+List of clients connected and in the room. Read more on the client object [here.](https://github.com/gimkit/blueboat/wiki/Client)
+
+---
+
+### options
+Custom options registered in `server.register()`
+
+---
+
+### creatorOptions
+Options provided by the creator of the room
+
+---
+
+### initialGameValues
+Custom game values entered in the Blueboat Admin Panel
+
+---
+
+### clock
+Used for timing events since Node's setInterval and setTimeout are not accurate
+
+**Example**
+```typescript
+this.clock.setInterval(() => console.log('Hi every 5 seconds!'), 5000)
+```
+```typescript
+console.log('Hi! Wait 2 more seconds')
+this.clock.setTimeout(() => console.log('Good job! Those 2 seconds are over!'), 2000)
+```
