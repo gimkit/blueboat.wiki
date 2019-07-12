@@ -36,3 +36,20 @@ EventEmitterClusterPubsub.ProcessStarter(start, 3) // second argument is the num
 
 ```
 
+## RedisPubSub
+This PubSub option is the quickest way to get Blueboat working across multiple machines
+
+**Example**
+```typescript
+import { Server, RedisPubSub } from 'blueboat'
+
+const redisOptions {
+  host: 'localhost',
+  port: 6379,
+}
+
+const server = new Server({
+  ...otherOptions
+  pubsub: RedisPubSub(redisOptions),
+})
+```
