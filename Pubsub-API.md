@@ -12,3 +12,27 @@ const server = new Server({
   pubsub: EventEmiiterPubSub(),
 })
 ```
+
+## EventEmitterClusterPubsub
+This PubSub option is the one Gimkit uses in production. It's useful if you have a game server running only on one machine, but want to utilize all cores by forking multiple copies of the same process. This is the only PubSub option that does require an additional step to use though since it requires a forking of your NodeJS process. The additional step is to create a function that is called to start your app. This is where you would set up your Express server and such. Using this PubSub also requires that you use an adapter.
+
+**Example**
+```typescript
+import * as express from "express"
+import { Server, EventEmitterClusterPubsub } from 'blueboat'
+
+
+const start = () => {
+  const app = express()
+  const server = {
+    ...otherOptions,
+    adapters: [EventEmitterClusterPubsub.ClusterAdapter()],
+    pubsub: EventEmitterClusterPubsub.PubSub(),
+  }
+  server.listen(3000)
+}
+
+EventEmitterClusterPubsub.ProcessStarter(start, 3) // second argument is the number of workers
+
+```
+
