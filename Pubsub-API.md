@@ -53,3 +53,78 @@ const server = new Server({
   pubsub: RedisPubSub(redisOptions),
 })
 ```
+
+## RabbitMQPubSub
+This PubSub option is another way to get Blueboat working across multiple machines
+
+**Example**
+```typescript
+import { Server, RabbitMQPubSub } from 'blueboat'
+
+
+const server = new Server({
+  ...otherOptions
+  pubsub: RabbitMQPubSub('RabbitMQ Connect Address Here'),
+})
+```
+
+## Make Your Own PubSub!
+If none of these options work for you, you can also create your own PubSub mechanism. Just make sure it follows the PubSub API.
+
+**On Function**:
+This is called when a new listener is added
+```typescript
+type OnFunction = (key: string, callback: (data: any) => any) => {
+    unsubscribe: () => any;
+};
+```
+
+**Publish Function**:
+This is called when a new message is published
+
+```typescript
+type Publish = (key: string, data: any) => any;
+```
+
+Here's a quick and dirty example creating a PubSub mechanism using just NodeJS Memory
+
+```typescript
+import { PubSub } from "blueboat"
+
+const listeners = {} as {
+  [key: string]: Array<{ id: string; callback: (data?: any) => any }>
+}
+
+const unsubscribe = (key: string, id: string) => {
+  if (listeners[key]) {
+    listeners[key] = listeners.key.filter(listener => {
+      return !(listener.id === id)
+    })
+  }
+  if (listeners[key].length === 0) {
+    listeners[key] = null
+  }
+}
+
+const on = (key: string, callback: (data: any) => any) => {
+  const uniqueId = Math.random().toString()
+  const alreadyListening = listeners[key] ? true : false
+
+  if (alreadyListening) {
+    listeners[key].push({ id: uniqueId, callback })
+  } else {
+    listeners[key] = [{ id: uniqueId, callback }]
+  }
+  return { unsubscribe: () => unsubscribe(key, uniqueId) }
+}
+
+const publish = (key: string, data: any) => {
+  if (listeners[key]) {
+    listeners[key].forEach(listener => {
+      listener.callback(data)
+    })
+  }
+}
+
+const MemoryPubSub = new PubSub(on, publish)
+```
