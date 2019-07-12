@@ -14,5 +14,24 @@ const server = new Server({
 })
 ```
 
-### ClusterMemory
+## ClusterMemoryStorage
 This is the storage option Gimkit uses in production. This option is similar to `MemoryStorage` but can be used across multiple NodeJS processes. To use this, you must use the steps to start a Blueboat server outlined in the [EventEmitterClusterPubsub](https://github.com/gimkit/blueboat/wiki/Pubsub-API#eventemitterclusterpubsub).
+
+**Example**
+```typescript
+import * as express from "express"
+import { Server, EventEmitterClusterPubsub, ClusterMemoryStorage } from 'blueboat'
+
+
+const start = () => {
+  const app = express()
+  const server = {
+    ...otherOptions,
+    storage: ClusterMemoryStorage()
+  }
+  server.listen(3000)
+}
+
+EventEmitterClusterPubsub.ProcessStarter(start, 3) // second argument is the number of workers
+
+```
