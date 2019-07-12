@@ -49,7 +49,7 @@ const redisOptions {
 }
 
 const server = new Server({
-  ...otherOptions
+  ...otherOptions,
   pubsub: RedisPubSub(redisOptions),
 })
 ```
