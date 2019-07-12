@@ -24,9 +24,10 @@ Blueboat was created by and for [Gimkit](https://www.gimkit.com), and because of
 ### Documentation
 * [Documentation Home (Server)](https://github.com/gimkit/blueboat/wiki)
   * [Server API](https://github.com/gimkit/blueboat/wiki/Server-API)
-  * [Room API](https://github.com/gimkit/blueboat/wiki/Room-API)
-  * [Room Values](https://github.com/gimkit/blueboat/wiki/Room-Values)
-  * [Client API](https://github.com/gimkit/blueboat/wiki/Client-API)
+  * [Room](https://github.com/gimkit/blueboat/wiki/Room)
+  * [Client](https://github.com/gimkit/blueboat/wiki/Client)
+  * [PubSub API](https://github.com/gimkit/blueboat/wiki/Pubsub-API)
+  * [Storage API](https://github.com/gimkit/blueboat/wiki/Storage-API)
 
 
 ### Inspirations
